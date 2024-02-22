@@ -18,6 +18,13 @@ An obstacle is a scene that can be spawned in the game. It is a generic type and
 | `speed` | `float` | The speed at which the obstacle moves. |
 | `points` | `int` | The points that the obstacle is worth. |
 | `obstacle_list` | `Array<Obstacles>` | A list of obstacles that can be spawned after this one. |
+| `tail_collider` | `Area2D` | The collider used to trigger next obstacle / cleanup |
+
+### Tail Detectors
+
+Obstacle scenes will have an invisible trigger box furthest to the right of the obstacle. We will use this box to check if the obstacle has either cleared the screen or completely spawned on screen.
+
+![image](https://github.com/RGonzalezTech/SpaceTap/assets/13375474/b1cc8b22-e572-45a7-a8c3-4b1b854f49bd)
 
 ## Obstacle Spawner
 
