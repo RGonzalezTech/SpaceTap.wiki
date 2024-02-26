@@ -1,30 +1,41 @@
 ## Obstacles
 
-An obstacle is a scene that can be spawned in the game. It is a generic type and it can be anything from a simple cube to a complex level.
+An obstacle is a scene that can be spawned in the game. It is a generic type and it can be anything from a simple cube to a complex level. Generally speaking, obstacles are also paired with point claiming areas.
 
 ### Signals
 
 | Signal | Parameters | Description |
 | ------ | ---------- | ----------- |
-| `obstacle_passed` | `points` | Emitted when the player has passed the obstacle. |
-| `obstacle_failed` | `void` | Emitted when the player has failed the obstacle. |
-| `obstacle_progress` | `progress_percent` | Emitted when the player has made progress in the obstacle. |
-| `obstacle_spawn_complete` | `void` | Emitted when the obstacle has cleared space for the next one. |
+| `obstacle_passed` | `void` | Emitted when the player has passed the obstacle and we can remove it. |
+| `obstacle_spawned` | `void` | Emitted when the obstacle has cleared space for the next one. |
 
 ### Properties
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `speed` | `float` | The speed at which the obstacle moves. |
-| `points` | `int` | The points that the obstacle is worth. |
-| `obstacle_list` | `Array<Obstacles>` | A list of obstacles that can be spawned after this one. |
-| `tail_collider` | `Area2D` | The collider used to trigger next obstacle / cleanup |
+| `following_obstacles` | `Array<Obstacles>` | A list of obstacles that can be spawned after this one. |
 
-### Tail Detectors
+## Point Claims
 
-Obstacle scenes will have an invisible trigger box furthest to the right of the obstacle. We will use this box to check if the obstacle has either cleared the screen or completely spawned on screen.
+These are `Area2D` nodes that are worth points. When the player exits the area, it attempts to claim the point. The return `int` will determine how many points the player has earned (0 or more).
 
-![image](https://github.com/RGonzalezTech/SpaceTap/assets/13375474/b1cc8b22-e572-45a7-a8c3-4b1b854f49bd)
+### Properties
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `points` | `int` | value of the point |
+
+### Signals
+
+| Signal | Parameters | Description |
+| ------ | ---------- | ----------- |
+| `claimed` | `void` | When the point has been claimed by the player. |
+
+### Methods
+
+| Name | Params | Return | Description |
+| ---- | ------ | ------ | ----------- |
+| `claim` | `()` | `int` | Number of points granted. |
 
 ## Obstacle Spawner
 
